@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f25c54" />
+    <meta name="description" content="Track habits, build streaks, and stay consistent." />
+    <title>Habit Flow</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Habit Flow</p>
+          <h1>Your habits, one day at a time.</h1>
+          <p class="hero-copy">
+            Build routines, keep streaks alive, and check in from your phone in a few taps.
+          </p>
+        </div>
+        <button id="installButton" class="secondary-button hidden" type="button">Install app</button>
+      </header>
+
+      <main class="layout">
+        <nav class="tab-bar" aria-label="Views">
+          <button class="tab-button is-active" type="button" data-tab-target="todayView">Today</button>
+          <button class="tab-button" type="button" data-tab-target="historyView">History</button>
+        </nav>
+
+        <section id="todayView" class="view-panel is-active">
+          <section class="panel panel-accent">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Today</p>
+                <h2>Check in</h2>
+              </div>
+              <p id="todayLabel" class="today-label"></p>
+            </div>
+            <form id="habitForm" class="habit-form">
+              <label for="habitName" class="sr-only">Habit name</label>
+              <input
+                id="habitName"
+                name="habitName"
+                type="text"
+                maxlength="50"
+                placeholder="Add a habit like Drink water"
+                required
+              />
+              <button class="primary-button" type="submit">Add habit</button>
+            </form>
+            <div id="habitList" class="habit-list" aria-live="polite"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Progress</p>
+                <h2>Overview</h2>
+              </div>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card">
+                <span class="stat-label">Habits</span>
+                <strong id="totalHabits">0</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Completed today</span>
+                <strong id="completedToday">0</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Best streak</span>
+                <strong id="bestStreak">0 days</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Completion rate</span>
+                <strong id="completionRate">0%</strong>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="historyView" class="view-panel">
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">History</p>
+                <h2>Your recent check-ins</h2>
+              </div>
+            </div>
+            <div id="historyList" class="history-list" aria-live="polite"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="habitCardTemplate">
+      <article class="habit-card">
+        <div class="habit-main">
+          <div>
+            <h3 class="habit-title"></h3>
+            <p class="habit-meta"></p>
+          </div>
+          <button class="icon-button delete-button" type="button" aria-label="Delete habit">
+            Delete
+          </button>
+        </div>
+        <div class="habit-actions">
+          <button class="toggle-button" type="button"></button>
+          <div class="mini-stats">
+            <span class="mini-pill streak-pill"></span>
+            <span class="mini-pill total-pill"></span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="historyCardTemplate">
+      <article class="history-card">
+        <div class="history-heading">
+          <div>
+            <h3 class="habit-title"></h3>
+            <p class="habit-meta"></p>
+          </div>
+          <span class="mini-pill streak-pill"></span>
+        </div>
+        <div class="history-grid"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

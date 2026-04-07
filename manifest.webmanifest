@@ -1,0 +1,17 @@
+{
+  "name": "Habit Flow",
+  "short_name": "Habit Flow",
+  "description": "A simple, phone-friendly habit tracker.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fdf4e7",
+  "theme_color": "#f25c54",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
